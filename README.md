@@ -38,6 +38,68 @@ The app uses a persistent four-region layout wrapped around a single content pan
 3. **Main content** — renders the active route's page.
 4. **Bottom bar** — documentation, resume, and legal links.
 
+## File Tree
+my-project/
+├── app/
+│   ├── layout.tsx                 # Root layout: wraps ALL pages with chrome
+│   ├── page.tsx                   # Homepage (intro content)
+│   ├── globals.css                # Tailwind directives only (@tailwind base/components/utilities)
+│   │
+│   ├── games/
+│   │   ├── layout.tsx             # Optional: section-specific layout if needed
+│   │   ├── page.tsx               # Games index
+│   │   └── [slug]/
+│   │       └── page.tsx           # Individual game page (dynamic route)
+│   │
+│   ├── projects/
+│   │   ├── page.tsx               # Projects index
+│   │   └── [slug]/
+│   │       └── page.tsx           # Individual project page
+│   │
+│   ├── docs/
+│   │   └── page.tsx               # Documentation page (linked from footer)
+│   │
+│   ├── resume/
+│   │   └── page.tsx               # Resume page (linked from footer)
+│   │
+│   └── legal/
+│       ├── terms/
+│       │   └── page.tsx
+│       └── privacy/
+│           └── page.tsx
+│
+├── components/
+│   ├── layout/
+│   │   ├── Header.tsx             # Top bar: title + page title + right nav buttons
+│   │   ├── Sidebar.tsx            # Collapsible nav with grouped link clusters
+│   │   ├── SidebarGroup.tsx       # One labeled cluster (e.g., "Games")
+│   │   ├── SidebarLink.tsx        # Individual nav button (handles active state)
+│   │   ├── Footer.tsx             # Bottom bar: docs, resume, legal links
+│   │   └── AppShell.tsx           # Composes Header + Sidebar + main + Footer
+│   │
+│   └── ui/
+│       ├── Button.tsx             # Reusable Tailwind button (used in sidebar/footer)
+│       └── PageTitle.tsx          # Optional: consistent page-heading component
+│
+├── lib/
+│   ├── navigation.ts              # Typed config: sidebar groups + footer links
+│   ├── types.ts                   # Shared interfaces (NavGroup, NavLink, etc.)
+│   └── utils.ts                   # Small helpers (e.g., cn() class merger if you add it)
+│
+├── data/                          # Mock data (later swapped for DB layer)
+│   ├── games.ts
+│   └── projects.ts
+│
+├── public/
+│   └── ...                        # Static assets (favicon, images, resume PDF)
+│
+├── tailwind.config.ts
+├── tsconfig.json
+├── next.config.ts
+├── postcss.config.mjs
+├── package.json
+└── .eslintrc.json                 # or eslint.config.mjs
+
 ## Getting Started
 
 ### Prerequisites
