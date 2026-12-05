@@ -44,3 +44,11 @@ export const footerLinks: NavLink[] = [
   { label: "Terms", href: "/legal/terms" },
   { label: "Privacy", href: "/legal/privacy" },
 ];
+
+/**
+ * Global site constants.
+ * Single source of truth for the site name shown in the header.
+ */
+export const siteConfig = {
+  name: "My Site",
+} as const;
