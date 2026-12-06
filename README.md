@@ -1,5 +1,8 @@
 # <McCloud-Website>
 
+# Silas McCloud
+12/1/2026
+
 > I'm building a long-term web project to showcase projects and hobbies I am working on.
 
 ## Overview
