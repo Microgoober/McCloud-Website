@@ -118,3 +118,11 @@ npm install
 
 # start the dev server
 npm run dev
+```
+
+## Thanks To The Following Peaple
+-- VEXED
+   I used one of there assets packs.
+   Mini Medieval v2.1
+   You can also support there Patreon for just a $1 each month.
+   https://www.patreon.com/V3X3D
