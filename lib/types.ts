@@ -26,3 +26,61 @@ export interface NavGroup {
   /** Links belonging to this cluster. */
   links: NavLink[];
 }
+
+// ---------- Resume domain ----------
+
+export interface ResumeContact {
+  location: string;
+  phone: string;
+  email: string;
+}
+
+export interface ResumeProfile {
+  /** Opening summary paragraph. */
+  summary: string;
+}
+
+export interface ResumeExperience {
+  role: string;
+  company: string;
+  location: string;
+  /** Human-readable date range, e.g. "April 2025 – July 2026". */
+  dates: string;
+  bullets: string[];
+}
+
+export interface ResumeEducation {
+  degree: string;
+  institution: string;
+  location: string;
+  dates: string;
+  /** Optional, e.g. "GPA: 3.5". */
+  note?: string;
+}
+
+export interface ResumeProject {
+  name: string;
+  subtitle: string;
+  description: string;
+}
+
+export interface ResumeDownload {
+  label: string;
+  /** Path under /public, e.g. "/Silas-McCloud-Resume.pdf". */
+  href: string;
+  /** File type for icon/aria, e.g. "PDF" or "DOCX". */
+  format: string;
+}
+
+export interface ResumeData {
+  name: string;
+  contact: ResumeContact;
+  profile: ResumeProfile;
+  experience: ResumeExperience[];
+  education: ResumeEducation[];
+  projects: ResumeProject[];
+  programming: string[];
+  tools: string[];
+  coreSkills: string[];
+  downloads: ResumeDownload[];
+}
