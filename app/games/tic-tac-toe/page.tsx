@@ -11,7 +11,8 @@ export const metadata: Metadata = {
 
 export default function TicTacToePage() {
   return (
-    <div className="mx-auto max-w-2xl">
+    // Fill the main pane: full width, full height, game stretches.
+    <div className="flex h-full w-full flex-col">
       <SetPageTitle title="Tic-Tac-Toe" />
       <TicTacToe />
     </div>

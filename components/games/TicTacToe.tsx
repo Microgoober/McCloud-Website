@@ -162,11 +162,11 @@ export function TicTacToe() {
   }, []);
 
   return (
-    <div className="relative overflow-hidden rounded-lg bg-black">
+    <div className="relative flex flex-1 flex-col overflow-hidden rounded-lg bg-black">
       <MatrixBackground className="pointer-events-none absolute inset-0 h-full w-full" />
 
-      {/* Foreground panel */}
-      <div className="relative z-10 flex flex-col items-center gap-6 px-6 py-12">
+      {/* Foreground panel — column, centered, stretches to fill the container. */}
+      <div className="relative z-10 flex flex-1 flex-col items-center justify-center gap-6 px-6 py-8">
         <header className="text-center">
           <h1 className="text-2xl font-bold tracking-wide text-[#0096ff] [text-shadow:0_0_20px_rgba(0,150,255,0.5)]">
             ❌ Tic-Tac-Toe
@@ -183,8 +183,14 @@ export function TicTacToe() {
           {status}
         </div>
 
+        {/*
+          Board: the key change. Instead of fixed clamp() cells, the board is
+          an aspect-square box that shrinks to fit whichever axis is smaller
+          (width or height), then the 3x3 grid fills it. Cells become
+          `h-full w-full` so they share that square.
+        */}
         <div
-          className="grid grid-cols-3 grid-rows-3 gap-2"
+          className="grid aspect-square w-full max-w-[min(80vh,560px)] grid-cols-3 grid-rows-3 gap-2"
           aria-label="Tic-Tac-Toe board"
           role="grid"
         >
@@ -199,7 +205,7 @@ export function TicTacToe() {
                 disabled={gameOver || value !== ""}
                 onClick={() => handleMove(index)}
                 className={[
-                  "flex h-[clamp(65px,18vw,110px)] w-[clamp(65px,18vw,110px)] items-center justify-center",
+                  "flex h-full w-full items-center justify-center",
                   "rounded border-2 text-3xl font-bold backdrop-blur-sm transition",
                   "border-[#0096ff]/50 text-[#0096ff] [text-shadow:0_0_10px_rgba(0,150,255,0.5)]",
                   "enabled:hover:scale-[1.03] enabled:hover:border-[#0096ff] enabled:hover:bg-[#0096ff]/15 enabled:hover:shadow-[0_0_20px_rgba(0,150,255,0.3)]",
@@ -217,7 +223,7 @@ export function TicTacToe() {
         <button
           type="button"
           onClick={reset}
-          className="rounded border-2 border-[#0096ff] bg-[#0096ff]/10 px-4 py-2 font-semibold text-[#0096ff] transition hover:scale-[1.02] hover:bg-[#0096ff]/20 hover:shadow-[0_0_30px_rgba(0,150,255,0.3)] active:scale-95"
+          className="shrink-0 rounded border-2 border-[#0096ff] bg-[#0096ff]/10 px-4 py-2 font-semibold text-[#0096ff] transition hover:scale-[1.02] hover:bg-[#0096ff]/20 hover:shadow-[0_0_30px_rgba(0,150,255,0.3)] active:scale-95"
         >
           New Game
         </button>
