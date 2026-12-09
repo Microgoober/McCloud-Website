@@ -10,6 +10,7 @@ export const sidebarGroups: NavGroup[] = [
     label: "Games",
     links: [
       { label: "All Games", href: "/games" },
+      { label: "Tic-Tac-Toe", href: "/games/tic-tac-toe" },
       { label: "Recent", href: "/games/recent" },
       { label: "Favorites", href: "/games/favorites" },
     ],
