@@ -84,3 +84,46 @@ export interface ResumeData {
   coreSkills: string[];
   downloads: ResumeDownload[];
 }
+
+// ---------- Projects domain ----------
+
+/** A downloadable artifact belonging to a project. */
+export interface ProjectDoc {
+  /** Human-readable title shown on the card. */
+  title: string;
+  /** Short one-line description of what the file contains. */
+  description: string;
+  /** Path under /public, e.g. "/projects/bvb/BVB-Technical-Document.docx". */
+  href: string;
+  /** Short format label for the badge, e.g. "PDF", "DOCX", "XLSX", "PNG". */
+  format: string;
+}
+
+/** A "pillar"/goal of the project, e.g. Budget it / Visualize it. */
+export interface ProjectPillar {
+  title: string;
+  description: string;
+}
+
+/** Full detail record for a project page. */
+export interface ProjectDetail {
+  /** URL slug, must match the folder name under app/projects/[slug]. */
+  slug: string;
+  name: string;
+  /** One-line tagline. */
+  tagline: string;
+  /** Short status, e.g. "Completed — May 2024". */
+  status: string;
+  /** Longer overview paragraph(s). */
+  overview: string[];
+  /** The three pillars shown as a row. */
+  pillars: ProjectPillar[];
+  /** Path to the poster image under /public. */
+  posterSrc: string;
+  /** Alt text for the poster image. */
+  posterAlt: string;
+  /** Link to the source repository. */
+  repoUrl: string;
+  /** Downloadable documents. */
+  docs: ProjectDoc[];
+}
