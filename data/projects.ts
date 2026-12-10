@@ -31,7 +31,16 @@ export const projects: ProjectDetail[] = [
     posterSrc: "/projects/bvb/bvb-poster.png",
     posterAlt:
       "BVB-System project poster: problem definition, research and analysis, proposed solutions, applications, and specifications.",
-    repoUrl: "https://gitlab.com/Microgoober/slp",
+    repos: [
+      {
+        label: "GitHub",
+        url: "https://github.com/Microgoober/SLP-BVB",
+      },
+      {
+        label: "GitLab",
+        url: "https://gitlab.com/Microgoober/slp",
+      },
+    ],
     docs: [
       {
         title: "Demo Document",
@@ -60,13 +69,6 @@ export const projects: ProjectDetail[] = [
           "The original proposal and milestone plan for the project.",
         href: "/projects/bvb/BVB-Project-Proposal.docx",
         format: "DOCX",
-      },
-      {
-        title: "Demo Dataset",
-        description:
-          "The demo spreadsheet (SLP_Data 3.0) used to run the system.",
-        href: "/projects/bvb/SLP_Data_3.0.xlsx",
-        format: "XLSX",
       },
     ],
   },

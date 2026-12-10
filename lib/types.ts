@@ -85,18 +85,24 @@ export interface ResumeData {
   downloads: ResumeDownload[];
 }
 
+
 // ---------- Projects domain ----------
 
 /** A downloadable artifact belonging to a project. */
 export interface ProjectDoc {
-  /** Human-readable title shown on the card. */
   title: string;
-  /** Short one-line description of what the file contains. */
   description: string;
   /** Path under /public, e.g. "/projects/bvb/BVB-Technical-Document.docx". */
   href: string;
-  /** Short format label for the badge, e.g. "PDF", "DOCX", "XLSX", "PNG". */
+  /** Short format label for the badge, e.g. "PDF", "DOCX". */
   format: string;
+}
+
+/** A source repository link for a project. */
+export interface ProjectRepo {
+  /** Display label, e.g. "GitLab", "GitHub". */
+  label: string;
+  url: string;
 }
 
 /** A "pillar"/goal of the project, e.g. Budget it / Visualize it. */
@@ -107,23 +113,16 @@ export interface ProjectPillar {
 
 /** Full detail record for a project page. */
 export interface ProjectDetail {
-  /** URL slug, must match the folder name under app/projects/[slug]. */
   slug: string;
   name: string;
-  /** One-line tagline. */
   tagline: string;
-  /** Short status, e.g. "Completed — May 2024". */
   status: string;
-  /** Longer overview paragraph(s). */
   overview: string[];
-  /** The three pillars shown as a row. */
   pillars: ProjectPillar[];
-  /** Path to the poster image under /public. */
   posterSrc: string;
-  /** Alt text for the poster image. */
   posterAlt: string;
-  /** Link to the source repository. */
-  repoUrl: string;
-  /** Downloadable documents. */
+  /** One or more source repositories. */
+  repos: ProjectRepo[];
+  /** Downloadable documents (input data files are not included here). */
   docs: ProjectDoc[];
 }

@@ -6,8 +6,6 @@ import { notFound } from "next/navigation";
 import { SetPageTitle } from "@/components/layout/SetPageTitle";
 import { getProjectBySlug, projects } from "@/data/projects";
 
-// Pre-render each project at build time. Dynamic lookups still work for
-// anything not in the list (they'll 404 via notFound()).
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
 }
@@ -50,14 +48,17 @@ export default async function ProjectPage({
         <p className="mt-1 text-neutral-600">{project.tagline}</p>
 
         <div className="mt-5 flex flex-wrap gap-2">
-          <a
-            href={project.repoUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-md bg-neutral-900 px-4 py-2 text-sm font-medium text-white hover:bg-neutral-700"
-          >
-            View Git Repository
-          </a>
+          {project.repos.map((repo) => (
+            <a
+              key={repo.url}
+              href={repo.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-md bg-neutral-900 px-4 py-2 text-sm font-medium text-white hover:bg-neutral-700"
+            >
+              View on {repo.label}
+            </a>
+          ))}
           <Link
             href="#documentation"
             className="rounded-md border border-neutral-300 px-4 py-2 text-sm font-medium text-neutral-800 hover:bg-neutral-100"
@@ -67,7 +68,7 @@ export default async function ProjectPage({
         </div>
       </header>
 
-      {/* ---------- Poster (centerpiece) ---------- */}
+      {/* ---------- Poster ---------- */}
       <section className="mt-10">
         <a
           href={project.posterSrc}
@@ -153,16 +154,22 @@ export default async function ProjectPage({
           Source code
         </h2>
         <p className="mt-1 text-sm text-neutral-600">
-          The full project — code, data, and docs — lives in the Git repository.
+          The full project — code and documentation — is available in the
+          following repositories:
         </p>
-        <a
-          href={project.repoUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-3 inline-block rounded-md bg-neutral-900 px-4 py-2 text-sm font-medium text-white hover:bg-neutral-700"
-        >
-          Open {project.repoUrl}
-        </a>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {project.repos.map((repo) => (
+            <a
+              key={repo.url}
+              href={repo.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block rounded-md bg-neutral-900 px-4 py-2 text-sm font-medium text-white hover:bg-neutral-700"
+            >
+              {repo.label}
+            </a>
+          ))}
+        </div>
       </section>
     </div>
   );
