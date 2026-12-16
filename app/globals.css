@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+/* Explicitly tell Tailwind v4 where to scan for class names. */
+@source "../app/**/*.{ts,tsx}";
+@source "../components/**/*.{ts,tsx}";
+@source "../lib/**/*.{ts,tsx}";
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
