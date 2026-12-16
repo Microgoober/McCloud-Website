@@ -2,7 +2,7 @@
 const nextConfig = {
   output: 'export',
   basePath: '/McCloud-Website',
-  assetPrefix: '/McCloud-Website/',
+  assetPrefix: '/McCloud-Website',
   images: {
     unoptimized: true,
   },
