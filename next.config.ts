@@ -1,12 +1,21 @@
-/** @type {import('next').NextConfig} */
-const nextConfig = {
-  output: 'export',
-  basePath: '/McCloud-Website',
-  assetPrefix: '/McCloud-Website',
+import type { NextConfig } from "next";
+
+const nextConfig: NextConfig = {
+  output: "export",
+  basePath: "/McCloud-Website",
+  assetPrefix: "/McCloud-Website",
   images: {
     unoptimized: true,
   },
   trailingSlash: true,
+  turbopack: {
+    rules: {
+      "*.css": {
+        loaders: ["@tailwindcss/turbopack"],
+        as: "*.css",
+      },
+    },
+  },
 };
 
 export default nextConfig;
