@@ -48,13 +48,27 @@ export default async function ProjectPage({
         <p className="mt-1 text-neutral-600">{project.tagline}</p>
 
         <div className="mt-5 flex flex-wrap gap-2">
+          {project.playUrl && (
+            <a
+              href={project.playUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-md bg-neutral-900 px-4 py-2 text-sm font-medium text-white hover:bg-neutral-700"
+            >
+              Play / Download on itch.io
+            </a>
+          )}
           {project.repos.map((repo) => (
             <a
               key={repo.url}
               href={repo.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-md bg-neutral-900 px-4 py-2 text-sm font-medium text-white hover:bg-neutral-700"
+              className={
+                project.playUrl
+                  ? "rounded-md border border-neutral-300 px-4 py-2 text-sm font-medium text-neutral-800 hover:bg-neutral-100"
+                  : "rounded-md bg-neutral-900 px-4 py-2 text-sm font-medium text-white hover:bg-neutral-700"
+              }
             >
               View on {repo.label}
             </a>
@@ -68,25 +82,27 @@ export default async function ProjectPage({
         </div>
       </header>
 
-      {/* ---------- Poster ---------- */}
-      <section className="mt-10">
-        <a
-          href={project.posterSrc}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="block overflow-hidden rounded-lg border border-neutral-200 bg-white"
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={project.posterSrc}
-            alt={project.posterAlt}
-            className="h-auto w-full"
-          />
-        </a>
-        <p className="mt-2 text-xs text-neutral-500">
-          Project poster — click to open full size.
-        </p>
-      </section>
+      {/* ---------- Poster (only when present) ---------- */}
+      {project.posterSrc && (
+        <section className="mt-10">
+          <a
+            href={project.posterSrc}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block overflow-hidden rounded-lg border border-neutral-200 bg-white"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={project.posterSrc}
+              alt={project.posterAlt ?? project.name}
+              className="h-auto w-full"
+            />
+          </a>
+          <p className="mt-2 text-xs text-neutral-500">
+            {project.posterAlt ? "Click to open full size." : ""}
+          </p>
+        </section>
+      )}
 
       {/* ---------- Overview ---------- */}
       <section className="mt-10">
@@ -120,33 +136,35 @@ export default async function ProjectPage({
       </section>
 
       {/* ---------- Documentation ---------- */}
-      <section id="documentation" className="mt-10 scroll-mt-20">
-        <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-neutral-500">
-          Documentation
-        </h2>
-        <div className="grid gap-3 sm:grid-cols-2">
-          {project.docs.map((doc) => (
-            <a
-              key={doc.href}
-              href={doc.href}
-              download
-              className="flex items-start justify-between gap-3 rounded-lg border border-neutral-200 bg-white p-4 hover:border-neutral-300 hover:bg-neutral-50"
-            >
-              <div>
-                <div className="text-sm font-medium text-neutral-900">
-                  {doc.title}
+      {project.docs.length > 0 && (
+        <section id="documentation" className="mt-10 scroll-mt-20">
+          <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-neutral-500">
+            Documentation
+          </h2>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {project.docs.map((doc) => (
+              <a
+                key={doc.href}
+                href={doc.href}
+                download
+                className="flex items-start justify-between gap-3 rounded-lg border border-neutral-200 bg-white p-4 hover:border-neutral-300 hover:bg-neutral-50"
+              >
+                <div>
+                  <div className="text-sm font-medium text-neutral-900">
+                    {doc.title}
+                  </div>
+                  <div className="mt-0.5 text-xs text-neutral-500">
+                    {doc.description}
+                  </div>
                 </div>
-                <div className="mt-0.5 text-xs text-neutral-500">
-                  {doc.description}
-                </div>
-              </div>
-              <span className="shrink-0 rounded bg-neutral-100 px-2 py-0.5 text-xs font-medium text-neutral-600">
-                {doc.format}
-              </span>
-            </a>
-          ))}
-        </div>
-      </section>
+                <span className="shrink-0 rounded bg-neutral-100 px-2 py-0.5 text-xs font-medium text-neutral-600">
+                  {doc.format}
+                </span>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* ---------- Repo strip ---------- */}
       <section className="mt-10 rounded-lg border border-neutral-200 bg-white p-5">
@@ -154,8 +172,8 @@ export default async function ProjectPage({
           Source code
         </h2>
         <p className="mt-1 text-sm text-neutral-600">
-          The full project — code and documentation — is available in the
-          following repositories:
+          The full project — scripts, scenes, and assets — lives in the Git
+          repository.
         </p>
         <div className="mt-3 flex flex-wrap gap-2">
           {project.repos.map((repo) => (
