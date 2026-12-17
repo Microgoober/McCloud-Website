@@ -72,6 +72,56 @@ export const projects: ProjectDetail[] = [
       },
     ],
   },
+  {
+    slug: "brogue",
+    name: "BRogue",
+    tagline: "A modern take on the 1980 classic dungeon crawler — built in Godot.",
+    status: "Released — April 2025",
+    overview: [
+      "BRogue is a single-player, turn-based roguelike dungeon crawler built in Godot as a loose homage to Rogue (1980). Rather than a 1:1 recreation, it's our own take on the formula: procedurally generated floors, a dynamic item and inventory system, and a roster of distinct enemies — including a multi-phase dragon boss. The goal is simple: get as deep into the dungeon as you can, gather gold, and stay alive.",
+      "Built with a four-person team, the project was split by system: combat and turn order, map generation and spawns, items and inventory, and enemies. My role was enemy design — three cave-biome enemy types, five ice-biome types (including the ranged skeleton mage and a sleepy-then-enraged polar bear), and the boss.",
+    ],
+    pillars: [
+      {
+        title: "Enemy design",
+        description:
+          "Three cave enemies, five ice-biome enemies, and a complex boss — each with a unique ability, from fast-moving bats to the dragon's telegraphed fire breath.",
+      },
+      {
+        title: "State-machine logic",
+        description:
+          "Every enemy runs on a finite state machine — a dragon that winds up, breathes fire, then cools down; a polar bear that's passive until provoked.",
+      },
+      {
+        title: "Team-built in Godot",
+        description:
+          "A four-person collaboration: shared Godot project, Git workflow, weekly syncs, and one itch.io release for Windows and Linux.",
+      },
+    ],
+    playUrl: "https://bobbysensei.itch.io/brogue",
+    repos: [
+      {
+        label: "GitHub",
+        url: "https://github.com/ericholtz/Brogue",
+      },
+    ],
+    docs: [
+      {
+        title: "Postmortem",
+        description:
+          "Personal write-up: the enemy work, what went wrong, and what I'd do differently.",
+        href: "/projects/brogue/BRogue-Postmortem.docx",
+        format: "DOCX",
+      },
+      {
+        title: "Software Presentation",
+        description:
+          "The team's slide deck — overview, combat rolls, and everyone's contributions.",
+        href: "/projects/brogue/BRogue-Software-Presentation.pptx",
+        format: "PPTX",
+      },
+    ],
+  },
 ];
 
 /** Convenience lookup used by the [slug] page. */
