@@ -119,10 +119,20 @@ export interface ProjectDetail {
   status: string;
   overview: string[];
   pillars: ProjectPillar[];
-  posterSrc: string;
-  posterAlt: string;
+  /**
+   * Optional poster image under /public. If omitted, no poster section
+   * is rendered (e.g. projects whose centerpiece is a playable link
+   * rather than a slide).
+   */
+  posterSrc?: string;
+  posterAlt?: string;
+  /**
+   * Optional external "play / playable release" link shown as the
+   * primary hero action (e.g. an itch.io page).
+   */
+  playUrl?: string;
   /** One or more source repositories. */
   repos: ProjectRepo[];
-  /** Downloadable documents (input data files are not included here). */
+  /** Downloadable documents. */
   docs: ProjectDoc[];
 }
