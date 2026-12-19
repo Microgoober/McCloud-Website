@@ -122,6 +122,63 @@ export const projects: ProjectDetail[] = [
       },
     ],
   },
+  {
+    slug: "cs437-mnist-clustering",
+    name: "MNIST Digit Clustering",
+    tagline:
+      "CS 437 final project — clustering handwritten digits with a dozen scikit-learn algorithms.",
+    status: "Completed — Spring 2025",
+    overview: [
+      "A three-person Kaggle competition entry for the MNIST Digit Recognizer. Given a 28×28 grayscale image of a handwritten digit — flattened into 784 pixel-brightness values — the task is to predict which of the ten digits (0–9) it is. Instead of a supervised classifier, our team took a clustering approach: any digit can be grouped into one of ten categories, so we treated the problem as 'partition the data into ten clusters and see how well those clusters line up with the true labels.'",
+      "We compared three clustering families — K-Means, Spectral, and Agglomerative — and used PCA for dimensionality reduction to speed up the models. Adjusted Rand Index (ARI) was our comparison metric. Spectral clustering won at ARI 0.476, ahead of Agglomerative (0.454) and K-Means (0.319). On Kaggle, that translated to 64.635% accuracy against a 10% random-guess baseline — a leaderboard spot around #1306.",
+      "The main takeaway was that clustering is a workable but limited approach to this problem. The top leaderboard entries were deep-learning models (TensorFlow), which weren't covered in the class — so the final slides include a 'Possible Improvements' section pointing at that direction.",
+    ],
+    pillars: [
+      {
+        title: "Clustering, not classification",
+        description:
+          "Treated digit recognition as a ten-cluster partitioning problem rather than a supervised classification task, and compared K-Means, Spectral, and Agglomerative methods head-to-head.",
+      },
+      {
+        title: "ARI-driven comparison",
+        description:
+          "Used the Adjusted Rand Index to score each clustering method against known labels — Spectral won at 0.476, with the full comparison documented in the final slides.",
+      },
+      {
+        title: "Sanity-checked across a dozen algorithms",
+        description:
+          "Benchmarked MiniBatchKMeans, Affinity Propagation, MeanShift, Ward, DBSCAN, HDBSCAN, OPTICS, BIRCH, and Gaussian Mixture on synthetic datasets to see which algorithms behaved well on different cluster shapes.",
+      },
+    ],
+    posterSrc: "/projects/cs437-mnist/clustering-comparison.png",
+    posterAlt:
+      "Grid comparing twelve clustering algorithms across six synthetic datasets — MiniBatchKMeans, Affinity Propagation, MeanShift, Spectral Clustering, Ward, Agglomerative Clustering, DBSCAN, HDBSCAN, OPTICS, BIRCH, and Gaussian Mixture.",
+    links: [
+      {
+        label: "Kaggle Competition",
+        url: "https://www.kaggle.com/competitions/digit-recognizer/overview",
+      },
+      {
+        label: "scikit-learn Docs",
+        url: "https://scikit-learn.org/stable/index.html",
+      },
+    ],
+    repos: [
+      {
+        label: "GitHub",
+        url: "https://github.com/AlexanderTCSE/CS437Final",
+      },
+    ],
+    docs: [
+      {
+        title: "Final Slides",
+        description:
+          "The team's final presentation — problem framing, clustering strategy, ARI results, Kaggle score, and possible improvements.",
+        href: "/projects/cs437-mnist/CS437-Final-Slides.pdf",
+        format: "PDF",
+      },
+    ],
+  },
 ];
 
 /** Convenience lookup used by the [slug] page. */

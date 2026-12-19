@@ -82,7 +82,7 @@ export default async function ProjectPage({
         </div>
       </header>
 
-      {/* ---------- Poster (only when present) ---------- */}
+      {/* ---------- Poster ---------- */}
       {project.posterSrc && (
         <section className="mt-10">
           <a
@@ -99,7 +99,7 @@ export default async function ProjectPage({
             />
           </a>
           <p className="mt-2 text-xs text-neutral-500">
-            {project.posterAlt ? "Click to open full size." : ""}
+            Click to open full size.
           </p>
         </section>
       )}
@@ -134,6 +134,28 @@ export default async function ProjectPage({
           ))}
         </div>
       </section>
+
+      {/* ---------- References (external links, optional) ---------- */}
+      {project.links && project.links.length > 0 && (
+        <section className="mt-10">
+          <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-neutral-500">
+            References
+          </h2>
+          <div className="flex flex-wrap gap-2">
+            {project.links.map((link) => (
+              <a
+                key={link.url}
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-md border border-neutral-200 bg-white px-3 py-1.5 text-sm text-neutral-700 hover:border-neutral-300 hover:bg-neutral-50"
+              >
+                {link.label} ↗
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* ---------- Documentation ---------- */}
       {project.docs.length > 0 && (
@@ -172,7 +194,7 @@ export default async function ProjectPage({
           Source code
         </h2>
         <p className="mt-1 text-sm text-neutral-600">
-          The full project — scripts, scenes, and assets — lives in the Git
+          The full project — notebooks, scripts, and data — lives in the Git
           repository.
         </p>
         <div className="mt-3 flex flex-wrap gap-2">

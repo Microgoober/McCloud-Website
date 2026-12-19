@@ -105,6 +105,13 @@ export interface ProjectRepo {
   url: string;
 }
 
+/** An external reference link (competition, docs, dataset, etc.) — not a repo. */
+export interface ProjectLink {
+  /** Display label, e.g. "Kaggle Competition", "scikit-learn Docs". */
+  label: string;
+  url: string;
+}
+
 /** A "pillar"/goal of the project, e.g. Budget it / Visualize it. */
 export interface ProjectPillar {
   title: string;
@@ -133,6 +140,8 @@ export interface ProjectDetail {
   playUrl?: string;
   /** One or more source repositories. */
   repos: ProjectRepo[];
+  /** Optional external references shown as a secondary links row. */
+  links?: ProjectLink[];
   /** Downloadable documents. */
   docs: ProjectDoc[];
 }
