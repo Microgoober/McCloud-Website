@@ -140,6 +140,8 @@ export interface ProjectDetail {
   playUrl?: string;
   /** One or more source repositories. */
   repos: ProjectRepo[];
+  /** Optional external references shown as a secondary links row. */
+  links?: ProjectLink[];
   /** Downloadable documents. */
   docs: ProjectDoc[];
 }
