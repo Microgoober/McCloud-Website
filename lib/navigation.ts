@@ -1,9 +1,14 @@
 // lib/navigation.ts
 import type { NavGroup, NavLink } from "@/lib/types";
+import { projects } from "@/data/projects";
 
 /**
  * Sidebar navigation — rendered as labeled clusters.
  * The sidebar is the site's primary wayfinding element.
+ *
+ * The "Projects" group's links are derived from data/projects.ts so that
+ * adding a project automatically adds a sidebar entry (and vice versa —
+ * no risk of a project existing but being invisible in the nav).
  */
 export const sidebarGroups: NavGroup[] = [
   {
@@ -19,25 +24,21 @@ export const sidebarGroups: NavGroup[] = [
     label: "Projects",
     links: [
       { label: "All Projects", href: "/projects" },
-      { label: "Active", href: "/projects/active" },
-      { label: "Archive", href: "/projects/archive" },
+      // One sidebar link per project, derived from the data layer.
+      ...projects.map(
+        (p): NavLink => ({ label: p.name, href: `/projects/${p.slug}` }),
+      ),
     ],
   },
 ];
 
 /**
  * Header right-aligned buttons.
- * Kept separate from footer links — these are primary actions,
- * not documentation/legal.
  */
-export const headerLinks: NavLink[] = [
-  { label: "Home", href: "/" },
-];
+export const headerLinks: NavLink[] = [{ label: "Home", href: "/" }];
 
 /**
- * Footer links — professional tone: docs, resume, and legal.
- * Grouped in one flat array for now; if the footer grows
- * multiple columns, promote this to NavGroup[].
+ * Footer links — docs, resume, and legal.
  */
 export const footerLinks: NavLink[] = [
   { label: "Documentation", href: "/docs" },
@@ -48,7 +49,6 @@ export const footerLinks: NavLink[] = [
 
 /**
  * Global site constants.
- * Single source of truth for the site name shown in the header.
  */
 export const siteConfig = {
   name: "My Site",
