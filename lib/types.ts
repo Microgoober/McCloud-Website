@@ -145,3 +145,16 @@ export interface ProjectDetail {
   /** Downloadable documents. */
   docs: ProjectDoc[];
 }
+
+// lib/types.ts  (add the Games domain)
+
+// ---------- Games domain ----------
+/** Index/metadata record for a game — enough for a list and nav link. */
+export interface GameSummary {
+  /** URL slug; must match the route folder under app/games/[slug]. */
+  slug: string;
+  /** Display name shown in the sidebar and games index. */
+  name: string;
+  /** One-line description for the games index. */
+  description: string;
+}
