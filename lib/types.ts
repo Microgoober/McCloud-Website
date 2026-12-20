@@ -85,9 +85,18 @@ export interface ResumeData {
   downloads: ResumeDownload[];
 }
 
+// ---------- Games domain ----------
+/** Index/metadata record for a game — enough for a list and nav link. */
+export interface GameSummary {
+  /** URL slug; must match the route folder under app/games/[slug]. */
+  slug: string;
+  /** Display name shown in the sidebar and games index. */
+  name: string;
+  /** One-line description for the games index. */
+  description: string;
+}
 
 // ---------- Projects domain ----------
-
 /** A downloadable artifact belonging to a project. */
 export interface ProjectDoc {
   title: string;
