@@ -28,7 +28,7 @@ export const projects: ProjectDetail[] = [
           "Step back for an overall view of your investments and finances, and build plans going forward.",
       },
     ],
-    posterSrc: "/projects/bvb/bvb-poster.png",
+    posterSrc: "/McCloud-Website/projects/bvb/bvb-poster.png",
     posterAlt:
       "BVB-System project poster: problem definition, research and analysis, proposed solutions, applications, and specifications.",
     repos: [
@@ -150,7 +150,7 @@ export const projects: ProjectDetail[] = [
           "Benchmarked MiniBatchKMeans, Affinity Propagation, MeanShift, Ward, DBSCAN, HDBSCAN, OPTICS, BIRCH, and Gaussian Mixture on synthetic datasets to see which algorithms behaved well on different cluster shapes.",
       },
     ],
-    posterSrc: "/projects/cs437-mnist/clustering-comparison.png",
+    posterSrc: "/McCloud-Website/projects/cs437-mnist/clustering-comparison.png",
     posterAlt:
       "Grid comparing twelve clustering algorithms across six synthetic datasets — MiniBatchKMeans, Affinity Propagation, MeanShift, Spectral Clustering, Ward, Agglomerative Clustering, DBSCAN, HDBSCAN, OPTICS, BIRCH, and Gaussian Mixture.",
     links: [
