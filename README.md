@@ -167,8 +167,7 @@ For security concerns, please see SECURITY.md. (To be added.)
 
 ## License
 
-This project is licensed under the MIT License.
-See LICENSE. (To be added.)
+This project is licensed under the [MIT License](LICENSE).
 
 ## Credits & Thanks
 
