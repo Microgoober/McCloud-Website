@@ -131,3 +131,49 @@ npm install
 
 # start the dev server
 npm run dev
+
+# generates a static export into out/
+npm run build
+```
+### Can Be Reached At
+http://localhost:3000/McCloud-Website/
+or 
+https://microgoober.github.io/McCloud-Website/
+
+## Deployment
+
+The site is deployed to GitHub Pages via GitHub Actions. Pushing to main triggers a build and deploy workflow.
+Contributing
+
+I am the sole contributor to this website. I am not looking for outside help or public pull requests at this time.
+
+However:
+
+    Looking at the code is welcome.
+
+    Opening an issue or leaving a comment is welcome.
+
+    Branching off and building on the code is allowed — but if you use any part of it, please give credit to this repository, and I request that anything you build from it be shared back as well.
+
+See CONTRIBUTING.md for more details. (To be added as part of the community standards checklist.)
+
+## Code of Conduct
+
+This project follows the Contributor Covenant Code of Conduct.
+See CODE_OF_CONDUCT.md. (To be added.)
+
+## Security
+
+For security concerns, please see SECURITY.md. (To be added.)
+
+## License
+
+This project is licensed under the MIT License.
+See LICENSE. (To be added.)
+
+## Credits & Thanks
+
+    VEXED — used one of their asset packs (Mini Medieval v2.1). You can support them on Patreon: https://www.patreon.com/V3X3D
+    BVB-System — Clark College Service Learning Project.
+    BRogue — built with Alexander Tattersall, Eric Holtz, and Gabriel Martin.
+    MNIST Digit Clustering — built with Alexander Tattersall and Matthew John.
