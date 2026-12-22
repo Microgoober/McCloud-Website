@@ -169,6 +169,10 @@ For security concerns, please see [SECURITY.md](.github/SECURITY.md).
 
 This project is licensed under the [MIT License](LICENSE).
 
+## Contributing
+
+See [CONTRIBUTING.md](.github/CONTRIBUTING.md) for more details.
+
 ## Credits & Thanks
 
     VEXED — used one of their asset packs (Mini Medieval v2.1). You can support them on Patreon: https://www.patreon.com/V3X3D
