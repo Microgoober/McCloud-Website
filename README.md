@@ -159,8 +159,7 @@ See CONTRIBUTING.md for more details. (To be added as part of the community stan
 
 ## Code of Conduct
 
-This project follows the Contributor Covenant Code of Conduct.
-See CODE_OF_CONDUCT.md. (To be added.)
+This project follows the [Contributor Covenant Code of Conduct](.github/CODE_OF_CONDUCT.md).
 
 ## Security
 
