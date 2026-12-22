@@ -163,7 +163,7 @@ This project follows the [Contributor Covenant Code of Conduct](.github/CODE_OF_
 
 ## Security
 
-For security concerns, please see SECURITY.md. (To be added.)
+For security concerns, please see [SECURITY.md](.github/SECURITY.md).
 
 ## License
 
