@@ -1,6 +1,6 @@
 # McCloud-Website
 
-> A personal portfolio and project showcase — built with Next.js, TypeScript, and Tailwind CSS.
+> A personal portfolio and project showcase - built with Next.js, TypeScript, and Tailwind CSS.
 
 ## Overview
 
